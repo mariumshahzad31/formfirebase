@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pastel Login Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Login</h2>
+
+  <label>Email</label>
+  <input type="email" id="username" placeholder="Enter email">
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Enter password">
+
+  <button onclick="validateForm()">Login</button>
+</div>
+
+<script type="module">
+  import { initializeApp } 
+    from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } 
+    from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA23RsBHtwjlox6C4MitaZxHbJnXtbA7I4",
+    authDomain: "login-form-6d53b.firebaseapp.com",
+    projectId: "login-form-6d53b",
+    storageBucket: "login-form-6d53b.firebasestorage.app",
+    messagingSenderId: "910016388572",
+    appId: "1:910016388572:web:510f80e09c6faf8aad0319",
+    measurementId: "G-BRJN7GY6TK"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth();
+
+  window.auth = auth;
+  window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
